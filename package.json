@@ -1,0 +1,14 @@
+{
+  "name": "fullstack-todo-app-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Root scripts for running frontend and backend together",
+  "scripts": {
+    "dev": "concurrently \"npm --prefix fullstack-todo-app/backend run dev\" \"npm --prefix fullstack-todo-app/frontend run dev\"",
+    "dev:backend": "npm --prefix fullstack-todo-app/backend run dev",
+    "dev:frontend": "npm --prefix fullstack-todo-app/frontend run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
