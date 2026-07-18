@@ -25,14 +25,17 @@
 
 import axios from 'axios';
 
+const apiBaseUrl = import.meta.env.VITE_API_URL || '/api';
+
 /**
  * Create Axios Instance
  *
  * Base configuration for all authentication API calls.
- * Backend is running on http://localhost:5000
+ * Uses the environment variable VITE_API_URL when provided,
+ * otherwise it defaults to the same-origin /api path.
  */
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: apiBaseUrl,
   headers: {
     'Content-Type': 'application/json',
   },
