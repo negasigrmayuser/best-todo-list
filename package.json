@@ -3,10 +3,10 @@
   "private": true,
   "version": "1.0.0",
   "description": "Root scripts for running frontend and backend together",
-  "scripts": {
-    "dev": "concurrently \"npm --prefix fullstack-todo-app/backend run dev\" \"npm --prefix fullstack-todo-app/frontend run dev\"",
-    "dev:backend": "npm --prefix fullstack-todo-app/backend run dev",
-    "dev:frontend": "npm --prefix fullstack-todo-app/frontend run dev"
+ "scripts": {
+    "dev": "concurrently \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev"
   },
   "devDependencies": {
     "concurrently": "^8.2.2"
