@@ -48,19 +48,27 @@ const app = express();
  * Runs on every incoming request before route handlers.
  */
 
-// Allow frontend (React on CLIENT_URL) to call this API
+// Allow frontend origins to call this API
+const configuredOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map((url) => url.trim())
+  .filter(Boolean);
+
+const isAllowedOrigin = (origin) => {
+  if (!origin) return true;
+
+  if (configuredOrigins.includes(origin)) return true;
+
+  return /https:\/\/.*\.vercel\.app$/i.test(origin) || /https:\/\/.*\.netlify\.app$/i.test(origin);
+};
+
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (like mobile apps or curl)
-      if (!origin) return callback(null, true);
-
-      const allowedOrigins = process.env.CLIENT_URL
-        ? process.env.CLIENT_URL.split(',').map((url) => url.trim())
-        : ['http://localhost:5173', 'http://localhost:5174'];
-      if (allowedOrigins.indexOf(origin) !== -1) {
+      if (isAllowedOrigin(origin)) {
         return callback(null, true);
       }
+
       return callback(new Error('CORS policy: This origin is not allowed'));
     },
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
